@@ -29,13 +29,19 @@ jobs:
         run: |
           $staging = (Resolve-Path staging).Path
           $exe = Join-Path $staging TitanArmyControl.exe
+          $startedAt = Get-Date
           $app = Start-Process $exe -WorkingDirectory $staging -PassThru
           try {
             $deadline = (Get-Date).AddSeconds(30)
             do {
               Start-Sleep -Milliseconds 250
               $app.Refresh()
-              if ($app.HasExited) { throw "TitanArmyControl exited with code $($app.ExitCode)." }
+              if ($app.HasExited) {
+                Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1000, 1026; StartTime = $startedAt } -ErrorAction SilentlyContinue |
+                  Where-Object { $_.Message -match 'TitanArmyControl' } |
+                  Select-Object -ExpandProperty Message
+                throw "TitanArmyControl exited with code $($app.ExitCode)."
+              }
               if ($app.MainWindowTitle -eq 'TitanArmyControl') { break }
             } while ((Get-Date) -lt $deadline)
 
