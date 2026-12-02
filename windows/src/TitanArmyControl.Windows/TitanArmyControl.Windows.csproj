@@ -8,7 +8,6 @@
     <AssemblyName>TitanArmyControl</AssemblyName>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <UseWinUI>true</UseWinUI>
-    <EnableDefaultContentItems>false</EnableDefaultContentItems>
     <WindowsPackageType>None</WindowsPackageType>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -25,9 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets/AppIcon.ico">
+    <None Update="Assets\AppIcon.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
+    </None>
   </ItemGroup>
 </Project>
